@@ -39,3 +39,64 @@ sns.heatmap(
 plt.title("🔥 MAPA DE CALOR: ASOCIACIONES DE SALUD PÚBLICA (OMS)", fontsize=16, fontweight='bold', pad=20)
 plt.tight_layout()
 plt.show()
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Asegurar limpieza de columnas y ordenar cronológicamente
+df.columns = df.columns.str.strip()
+df_temporal = df.sort_values(by='Year')
+
+# 2. Configurar el estilo visual del gráfico
+plt.figure(figsize=(12, 6))
+sns.set_theme(style="whitegrid")
+
+# 3. Crear el gráfico de líneas con tendencias segmentadas
+sns.lineplot(
+    data=df_temporal, 
+    x='Year', 
+    y='Life expectancy', 
+    hue='Status', 
+    style='Status',
+    markers=True, 
+    dashes=False,
+    palette={'Developed': '#2ecc71', 'Developing': '#e74c3c'}, # Verde para desarrollados, rojo en desarrollo
+    linewidth=2.5
+)
+
+# 4. Personalizar etiquetas, títulos y ejes
+plt.title('📈 Evolución Temporal de la Esperanza de Vida Global (2000 - 2015)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Año de Registro', fontsize=12)
+plt.ylabel('Esperanza de Vida Promedio (Años)', fontsize=12)
+plt.xticks(range(2000, 2016, 1)) # Asegura que se muestren todos los años en el eje X
+
+plt.legend(title='Estatus del País', frameon=True, facecolor='white', edgecolor='none')
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(8, 5))
+ax = sns.countplot(data=df, x='Status', palette='viridis')
+plt.title('Frecuencia de Registros por Estado de Desarrollo del País', fontsize=13, fontweight='bold')
+plt.xlabel('Estado de Desarrollo (Status)', fontsize=11)
+plt.ylabel('Cantidad de Observaciones (Frecuencia)', fontsize=11)
+
+for p in ax.patches:
+    ax.annotate(f'{int(p.get_height())}', (p.get_x() + p.get_width() / 2., p.get_height()),
+                ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+plt.figure(figsize=(8, 5))
+sns.boxplot(data=df, x='Adult Mortality', color='coral')
+plt.title('Distribución y Detección de Outliers en Mortalidad Adulta', fontsize=13, fontweight='bold')
+plt.xlabel('Mortalidad Adulta (probabilidad de morir entre 15 y 60 años por cada 1000 hab.)', fontsize=11)
+plt.show()
+
+conteo_cat = df['categoria_esperanza_vida'].value_counts()
+
+plt.figure(figsize=(7, 7))
+plt.pie(conteo_cat, labels=conteo_cat.index, autopct='%1.1f%%', startangle=140,
+        colors=sns.color_palette('pastel'), wedgeprops={'edgecolor': 'white', 'linewidth': 1.5})
+plt.title('Proporción de Países por Categoría de Esperanza de Vida (Cuartiles)', fontsize=13, fontweight='bold')
+plt.legend(title='Categorías', loc='upper right')
+plt.show()

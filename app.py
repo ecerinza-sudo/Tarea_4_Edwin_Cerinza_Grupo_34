@@ -21,4 +21,4 @@ fig = px.line(
 st.plotly_chart(fig, use_container_width=True)
 
 st.subheader(f"Datos históricos de {pais}")
-st.dataframe(df_filtrado, use_container_width=True)import streamlit as st...
+st.dataframe(df_filtrado, use_container_width=True)
